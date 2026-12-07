@@ -539,12 +539,12 @@
         </div>
       </div>
 
-      <!-- 2頭目トリミング希望選択 -->
+      <!-- 2人目トリミング希望選択 -->
       <div id="field-want-trim-2" class="section-hidden">
         <div class="card">
-          <div class="card-title">✂️ 2頭目のトリミング</div>
+          <div class="card-title">✂️ 2人目のトリミング</div>
           <div class="field" style="margin-bottom:0;">
-            <label class="field-label">2頭目もトリミングを希望しますか？ <span class="required">必須</span></label>
+            <label class="field-label">2人目もトリミングを希望しますか？ <span class="required">必須</span></label>
             <div class="radio-group horizontal">
               <label class="radio-btn" style="flex:1">
                 <input type="radio" name="want_trim_2" value="true" onchange="onWantTrim2Change()">
@@ -560,13 +560,13 @@
         </div>
       </div>
 
-      <!-- 2頭目トリミング -->
+      <!-- 2人目トリミング -->
       <div id="section-trimming-2" class="section-hidden">
         <div class="card">
-          <div class="card-title">✂️ 2頭目のトリミング詳細</div>
+          <div class="card-title">✂️ 2人目のトリミング詳細</div>
           <div class="field" id="field-dog-breed-2">
-            <label class="field-label">2頭目の犬種 <span class="required">必須</span></label>
-            <!-- ★修正3：2頭目にも犬種入力注意書き追加 -->
+            <label class="field-label">2人目の犬種 <span class="required">必須</span></label>
+            <!-- ★修正3：2人目にも犬種入力注意書き追加 -->
             <p class="breed-hint">💡 候補リストから選んでタップしてください（直接入力はできません）</p>
             <div class="breed-search-wrap">
               <input type="text" id="dog_breed_input_2"
@@ -655,7 +655,7 @@
         </div>
 
         <div class="field" id="field-pet-count">
-          <label class="field-label">頭数 <span class="required">必須</span></label>
+          <label class="field-label">人数 <span class="required">必須</span></label>
           <div class="radio-group horizontal">
             <label class="radio-btn" style="flex:1">
               <input type="radio" name="pet_count" value="1" onchange="onPetCountChange()">
@@ -753,14 +753,14 @@
         </div>
 
         <div class="field section-hidden" id="field-weight">
-          <label class="field-label" id="label-weight">1頭目の体重（kg） <span class="required">必須</span></label>
+          <label class="field-label" id="label-weight">1人目の体重（kg） <span class="required">必須</span></label>
           <input type="number" id="weight" min="0.1" max="60" step="0.1" placeholder="例：5.5" oninput="onWeightChange()">
           <div class="info-box">犬は体重により料金が変わります。猫は任意ですが、相部屋ご希望の場合は合算体重確認のためご入力ください。</div>
           <p class="field-error-msg" id="err-weight"></p>
         </div>
 
         <div class="field section-hidden" id="field-weight2">
-          <label class="field-label" id="label-weight2">2頭目の体重（kg） <span class="required">必須</span></label>
+          <label class="field-label" id="label-weight2">2人目の体重（kg） <span class="required">必須</span></label>
           <input type="number" id="weight2" min="0.1" max="60" step="0.1" placeholder="例：4.0" oninput="onWeightChange()">
         </div>
 
@@ -799,7 +799,7 @@
           <p class="field-error-msg" id="err-room_type"></p>
         </div>
 
-        <!-- 散歩オプション（1頭目）：部屋タイプ選択直後に表示 -->
+        <!-- 散歩オプション（1人目）：部屋タイプ選択直後に表示 -->
         <div class="field section-hidden" id="field-walk-1">
           <label class="field-label" id="label-walk-1">お散歩オプション <span class="optional">任意</span></label>
           <div class="info-box" id="walk-price-info-1" style="margin-bottom:8px;"></div>
@@ -823,7 +823,7 @@
         </div>
 
         <div class="field section-hidden" id="field-room-type2">
-          <label class="field-label" id="label-room-type2">2頭目の部屋タイプ <span class="required">必須</span></label>
+          <label class="field-label" id="label-room-type2">2人目の部屋タイプ <span class="required">必須</span></label>
           <div class="radio-group" id="room-group2">
             <label class="radio-btn" id="label-standard2">
               <input type="radio" name="room_type2" value="スタンダード" onchange="onRoomChange()">
@@ -841,9 +841,9 @@
           <p class="field-error-msg" id="err-room_type2"></p>
         </div>
 
-        <!-- 散歩オプション（2頭目）：2頭目の部屋タイプ選択直後に表示 -->
+        <!-- 散歩オプション（2人目）：2人目の部屋タイプ選択直後に表示 -->
         <div class="field section-hidden" id="field-walk-2">
-          <label class="field-label" id="label-walk-2">2頭目のお散歩オプション <span class="optional">任意</span></label>
+          <label class="field-label" id="label-walk-2">2人目のお散歩オプション <span class="optional">任意</span></label>
           <div class="info-box" id="walk-price-info-2" style="margin-bottom:8px;"></div>
           <div class="radio-group horizontal">
             <label class="radio-btn" style="flex:1">
@@ -1055,7 +1055,7 @@ function onSharedChange() { updateHotelFlow(); }
 function onWeightChange() { updateRoomRestrictions(); updateHotelFlow(); }
 function onRoomChange() { updateWalkVisibility(); }
 
-// ★修正1：updateHotelFlow() - 猫のとき2頭目トリミングを非表示にするチェックを追加
+// ★修正1：updateHotelFlow() - 猫のとき2人目トリミングを非表示にするチェックを追加
 function updateHotelFlow() {
   const petType = document.querySelector('input[name="pet_type"]:checked')?.value;
   const count   = document.querySelector('input[name="pet_count"]:checked')?.value;
@@ -1079,14 +1079,14 @@ function updateHotelFlow() {
     const req = petType === '犬'
       ? '<span class="required">必須</span>'
       : '<span class="optional">任意</span>';
-    weightLabel.innerHTML = '1頭目の体重（kg） ' + req;
+    weightLabel.innerHTML = '1人目の体重（kg） ' + req;
   }
   const weight2LabelEl = document.getElementById('label-weight2');
   if (weight2LabelEl) {
     const req2 = petType === '犬'
       ? '<span class="required">必須</span>'
       : '<span class="optional">任意</span>';
-    weight2LabelEl.innerHTML = '2頭目の体重（kg） ' + req2;
+    weight2LabelEl.innerHTML = '2人目の体重（kg） ' + req2;
   }
 
   toggle('field-shared', !!petType && isMulti);
@@ -1101,27 +1101,27 @@ function updateHotelFlow() {
   const roomLabel = document.getElementById('label-room-type');
   if (roomLabel) {
     const isShared = shared === 'true';
-    const labelText = isMulti && !isShared ? `1頭目の部屋タイプ${w1tag}` : `部屋タイプ${w1tag}`;
+    const labelText = isMulti && !isShared ? `1人目の部屋タイプ${w1tag}` : `部屋タイプ${w1tag}`;
     roomLabel.innerHTML = labelText + ' <span class="required">必須</span>';
   }
   const room2Label = document.getElementById('label-room-type2');
   if (room2Label) {
-    room2Label.innerHTML = `2頭目の部屋タイプ${w2tag} <span class="required">必須</span>`;
+    room2Label.innerHTML = `2人目の部屋タイプ${w2tag} <span class="required">必須</span>`;
   }
   toggle('field-room-type2', roomReady && isMulti && shared === 'false');
-  // チェックイン・チェックアウト：犬猫＋頭数が決まれば即表示（部屋タイプ選択前でも）
+  // チェックイン・チェックアウト：犬猫＋人数が決まれば即表示（部屋タイプ選択前でも）
   const dateReady = !!petType && !!count && !is3plus;
   toggle('field-checkin', dateReady);
   toggle('field-checkout', dateReady);
 
-  // 2頭目トリミング希望選択の表示制御
+  // 2人目トリミング希望選択の表示制御
   const show2ndTrimmingToggle = currentCategory === 'combined' && isMulti && !is3plus && !isCat;
   toggle('field-want-trim-2', show2ndTrimmingToggle);
   if (show2ndTrimmingToggle) {
     const want2 = document.querySelector('input[name="want_trim_2"]:checked')?.value;
     toggle('section-trimming-2', want2 === 'true');
     const trimTitle1 = document.getElementById('trim-card-title-1');
-    if (trimTitle1) trimTitle1.textContent = want2 === 'true' ? '✂️ 1頭目のトリミングの詳細' : '✂️ トリミングの詳細';
+    if (trimTitle1) trimTitle1.textContent = want2 === 'true' ? '✂️ 1人目のトリミングの詳細' : '✂️ トリミングの詳細';
   } else {
     hide('section-trimming-2');
     const trimTitle1 = document.getElementById('trim-card-title-1');
@@ -1137,7 +1137,7 @@ function onWantTrim2Change() {
   const trimTitle1 = document.getElementById('trim-card-title-1');
   if (want === 'true') {
     toggle('section-trimming-2', true);
-    if (trimTitle1) trimTitle1.textContent = '✂️ 1頭目のトリミングの詳細';
+    if (trimTitle1) trimTitle1.textContent = '✂️ 1人目のトリミングの詳細';
   } else {
     hide('section-trimming-2');
     if (trimTitle1) trimTitle1.textContent = '✂️ トリミングの詳細';
@@ -1250,8 +1250,8 @@ function updateWalkVisibility() {
     const lbl1 = document.getElementById('label-walk-1');
     const w1display = (petType === '犬' && document.getElementById('weight')?.value)
       ? `（${document.getElementById('weight').value}kg）` : '';
-    // 2頭以上の場合は必ず「1頭目の」を付ける（相部屋・別室問わず）
-    if (lbl1) lbl1.innerHTML = (isMulti ? `1頭目のお散歩オプション${w1display}` : `お散歩オプション${w1display}`) + ' <span class="optional">任意</span>';
+    // 2頭以上の場合は必ず「1人目の」を付ける（相部屋・別室問わず）
+    if (lbl1) lbl1.innerHTML = (isMulti ? `1人目のお散歩オプション${w1display}` : `お散歩オプション${w1display}`) + ' <span class="optional">任意</span>';
     const priceInfo1 = document.getElementById('walk-price-info-1');
     if (priceInfo1) priceInfo1.textContent = room1 === 'スタンダード'
       ? '🐾 600円/回 × 希望日数（例：3泊で2日希望→1,200円）'
@@ -1295,7 +1295,7 @@ function updateWalkVisibility() {
     const lbl2 = document.getElementById('label-walk-2');
     const w2display = (petType === '犬' && document.getElementById('weight2')?.value)
       ? `（${document.getElementById('weight2').value}kg）` : '';
-    if (lbl2) lbl2.innerHTML = `2頭目のお散歩オプション${w2display} <span class="optional">任意</span>`;
+    if (lbl2) lbl2.innerHTML = `2人目のお散歩オプション${w2display} <span class="optional">任意</span>`;
     const priceInfo2 = document.getElementById('walk-price-info-2');
     if (priceInfo2) priceInfo2.textContent = room2effective === 'スタンダード'
       ? '🐾 600円/回 × 希望日数（例：3泊で2日希望→1,200円）'
@@ -1396,13 +1396,13 @@ function validate() {
     } else { setFieldError('field-course', 'err-course', ''); }
   }
 
-  // 2頭目トリミング希望の未選択チェック
+  // 2人目トリミング希望の未選択チェック
   const wantTrim2Field = document.getElementById('field-want-trim-2');
   const wantTrim2FieldVisible = wantTrim2Field && wantTrim2Field.style.display !== 'none' && !wantTrim2Field.classList.contains('section-hidden');
   const wantTrim2Val = document.querySelector('input[name="want_trim_2"]:checked')?.value;
   if (wantTrim2FieldVisible && !wantTrim2Val) {
     const errEl = document.getElementById('err-want-trim-2');
-    if (errEl) errEl.textContent = '2頭目のトリミング希望を選択してください';
+    if (errEl) errEl.textContent = '2人目のトリミング希望を選択してください';
     hasError = true;
   } else {
     const errEl = document.getElementById('err-want-trim-2');
@@ -1415,10 +1415,10 @@ function validate() {
   if (show2nd) {
     const breed2Val = document.getElementById('dog_breed_2').value.trim();
     if (!breed2Val && !isMixSelected2) {
-      setFieldError('field-dog-breed-2', 'err-dog_breed_2', '2頭目の犬種を選択してください'); hasError = true;
+      setFieldError('field-dog-breed-2', 'err-dog_breed_2', '2人目の犬種を選択してください'); hasError = true;
     } else { setFieldError('field-dog-breed-2', 'err-dog_breed_2', ''); }
     if (!document.querySelector('input[name="course_type_2"]:checked')) {
-      setFieldError('field-course-2', 'err-course-2', '2頭目のコースを選択してください'); hasError = true;
+      setFieldError('field-course-2', 'err-course-2', '2人目のコースを選択してください'); hasError = true;
     } else { setFieldError('field-course-2', 'err-course-2', ''); }
   }
 
@@ -1427,7 +1427,7 @@ function validate() {
       setFieldError('field-pet-type', 'err-pet_type', '犬・猫を選択してください'); hasError = true;
     } else { setFieldError('field-pet-type', 'err-pet_type', ''); }
     if (!document.querySelector('input[name="pet_count"]:checked')) {
-      setFieldError('field-pet-count', 'err-pet_count', '頭数を選択してください'); hasError = true;
+      setFieldError('field-pet-count', 'err-pet_count', '人数を選択してください'); hasError = true;
     } else { setFieldError('field-pet-count', 'err-pet_count', ''); }
 
     const count   = document.querySelector('input[name="pet_count"]:checked')?.value;
@@ -1449,10 +1449,10 @@ function validate() {
         setFieldError('field-shared', 'err-shared', '相部屋の希望を選択してください'); hasError = true;
       } else { setFieldError('field-shared', 'err-shared', ''); }
 
-      // 2頭目の部屋タイプバリデーション（別室のとき）
+      // 2人目の部屋タイプバリデーション（別室のとき）
       const room2TypeField = document.getElementById('field-room-type2');
       if (room2TypeField && room2TypeField.style.display !== 'none' && !document.querySelector('input[name="room_type2"]:checked')) {
-        setFieldError('field-room-type2', 'err-room_type2', '2頭目の部屋タイプを選択してください'); hasError = true;
+        setFieldError('field-room-type2', 'err-room_type2', '2人目の部屋タイプを選択してください'); hasError = true;
       } else { setFieldError('field-room-type2', 'err-room_type2', ''); }
 
       const cinDate = getCheckinDate();
@@ -1505,7 +1505,7 @@ function validate() {
         if (walkDays2Vis && want2 === 'true' && room2eff === 'スタンダード') {
           const days2 = parseInt(document.getElementById('walk_days_2')?.value || '0');
           if (!days2 || days2 < 1) {
-            setFieldError('field-walk-days-2', 'err-walk-days-2', '2頭目のお散歩の日数を入力してください'); hasError = true;
+            setFieldError('field-walk-days-2', 'err-walk-days-2', '2人目のお散歩の日数を入力してください'); hasError = true;
           } else if (maxNights !== null && days2 > maxNights) {
             setFieldError('field-walk-days-2', 'err-walk-days-2', `宿泊数（${maxNights}泊）を超える日数は選択できません`); hasError = true;
           } else { setFieldError('field-walk-days-2', 'err-walk-days-2', ''); }
@@ -1547,29 +1547,29 @@ function buildConfirmRows() {
     if (esteVal && esteVal !== 'なし') rows.push(['エステコース', esteVal]);
     const wantTrim2Confirm = document.querySelector('input[name="want_trim_2"]:checked')?.value;
     if (wantTrim2Confirm === 'true') {
-      rows.push(['2頭目のトリミング', '希望する']);
-      rows.push(['2頭目の犬種', document.getElementById('dog_breed_2').value]);
-      rows.push(['2頭目のコース', document.querySelector('input[name="course_type_2"]:checked')?.value]);
+      rows.push(['2人目のトリミング', '希望する']);
+      rows.push(['2人目の犬種', document.getElementById('dog_breed_2').value]);
+      rows.push(['2人目のコース', document.querySelector('input[name="course_type_2"]:checked')?.value]);
       const opts2 = [...document.querySelectorAll('input[name="options_2"]:checked')].map(e=>e.value);
-      if (opts2.length) rows.push(['2頭目の追加オプション', opts2.join('、')]);
+      if (opts2.length) rows.push(['2人目の追加オプション', opts2.join('、')]);
       const este2 = document.querySelector('input[name="este_courses_2"]:checked')?.value;
-      if (este2 && este2 !== 'なし') rows.push(['2頭目のエステコース', este2]);
+      if (este2 && este2 !== 'なし') rows.push(['2人目のエステコース', este2]);
     } else if (wantTrim2Confirm === 'false') {
-      rows.push(['2頭目のトリミング', '希望しない']);
+      rows.push(['2人目のトリミング', '希望しない']);
     }
   }
   if (currentCategory === 'hotel' || currentCategory === 'combined') {
     rows.push(['種別', document.querySelector('input[name="pet_type"]:checked')?.value]);
-    rows.push(['頭数', document.querySelector('input[name="pet_count"]:checked')?.value + '名']);
+    rows.push(['人数', document.querySelector('input[name="pet_count"]:checked')?.value + '名']);
     const w = document.getElementById('weight').value;
-    if (w) rows.push(['1頭目の体重', w + 'kg']);
+    if (w) rows.push(['1人目の体重', w + 'kg']);
     const w2 = document.getElementById('weight2').value;
-    if (w2) rows.push(['2頭目の体重', w2 + 'kg']);
+    if (w2) rows.push(['2人目の体重', w2 + 'kg']);
     const shared = document.querySelector('input[name="is_shared"]:checked');
     if (shared) rows.push(['相部屋', shared.value === 'true' ? 'はい（同室）' : 'いいえ（別室）']);
     rows.push(['部屋タイプ', document.querySelector('input[name="room_type"]:checked')?.value]);
     const rt2 = document.querySelector('input[name="room_type2"]:checked')?.value;
-    if (rt2) rows.push(['2頭目の部屋タイプ', rt2]);
+    if (rt2) rows.push(['2人目の部屋タイプ', rt2]);
     const cin = getCheckinDate() + ' ' + document.getElementById('checkin_time').value;
     const cout = getCheckoutDate() + ' ' + document.getElementById('checkout_time').value;
     rows.push(['チェックイン', cin]);
@@ -1578,13 +1578,13 @@ function buildConfirmRows() {
     if (stayInfo) rows.push(['宿泊数（概算）', stayInfo]);
     const walk1 = document.querySelector('input[name="want_walk_1"]:checked');
     if (walk1) {
-      rows.push(['お散歩（1頭目）', walk1.value === 'true' ? '希望する' : '希望しない']);
+      rows.push(['お散歩（1人目）', walk1.value === 'true' ? '希望する' : '希望しない']);
       if (walk1.value === 'true') { const wd1 = document.getElementById('walk_days_1')?.value; if (wd1) rows.push(['散歩日数', wd1 + '日間']); }
     }
     const walk2 = document.querySelector('input[name="want_walk_2"]:checked');
     if (walk2) {
-      rows.push(['お散歩（2頭目）', walk2.value === 'true' ? '希望する' : '希望しない']);
-      if (walk2.value === 'true') { const wd2 = document.getElementById('walk_days_2')?.value; if (wd2) rows.push(['散歩日数（2頭目）', wd2 + '日間']); }
+      rows.push(['お散歩（2人目）', walk2.value === 'true' ? '希望する' : '希望しない']);
+      if (walk2.value === 'true') { const wd2 = document.getElementById('walk_days_2')?.value; if (wd2) rows.push(['散歩日数（2人目）', wd2 + '日間']); }
     }
   }
   return rows;
@@ -1765,7 +1765,7 @@ function onBreedCheckChange() {
   d.textContent = selectedMixBreeds.length > 0 ? '選択中：' + selectedMixBreeds.join(' × ') : '';
 }
 
-// 2頭目犬種検索
+// 2人目犬種検索
 let selectedBreed2 = '';
 let selectedMixBreeds2 = [];
 let isMixSelected2 = false;
