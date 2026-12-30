@@ -1117,6 +1117,62 @@ async function linkLineIdForHub(waitMs) {
   ]);
 }
 
+// クイズ一覧ページ専用：この端末でまだ登録していない人に、一覧の上で店舗・氏名を登録してもらう。
+// LINE IDの連携はこのページ（LIFFのエンドポイント）でしか動かない。クイズ本体のページで登録すると、
+// 一覧を開き直すまで連携されず、友だち追加しただけの人のLINE IDが拾えなかった（2026-12-30）。
+// 登録が終わったら（登録済みなら最初から）解決するPromiseを返す。今回登録した時だけ true。
+function ensureHubRegistration(mountEl) {
+  const saved = getProfile();
+  if (saved.name && saved.store) return Promise.resolve(false);
+  return new Promise(resolve => {
+    mountEl.innerHTML = `
+      <div id="nameScreen">
+        <p>最初に登録しましょう（次回から入力不要になります）</p>
+        <label class="field-label" for="storeInput">所属店舗名</label>
+        <input type="text" id="storeSearch" class="store-search" placeholder="都道府県・電話番号・店舗名で検索">
+        <select id="storeInput"></select>
+        <label class="field-label" for="nameSelect">お名前</label>
+        <select id="nameSelect"></select>
+        <input type="text" id="nameOtherInput" placeholder="お名前（フルネーム）" style="display:none;">
+        <button class="btn-primary" id="hubRegisterBtn">登録する</button>
+        <p class="alt-action">別の端末で受けたことがある方は <button class="link-btn" id="hubRestoreBtn">記録を引き継ぐ</button></p>
+        <div id="hubRegisterStatus" style="display:none;"></div>
+      </div>
+    `;
+    populateStoreAndNameSelects();
+    const registerBtn = document.getElementById('hubRegisterBtn');
+    const restoreBtn = document.getElementById('hubRestoreBtn');
+    const statusEl = document.getElementById('hubRegisterStatus');
+
+    const register = async restore => {
+      const name = getSelectedName();
+      const store = getSelectedStore();
+      if (!name) { alert('お名前を入力してください'); return; }
+      if (!store) { alert('所属店舗名を選択してください'); return; }
+      registerBtn.disabled = true;
+      restoreBtn.disabled = true;
+      statusEl.style.display = 'block';
+      statusEl.textContent = '登録しています…';
+      saveProfile(name, store);
+      migrateOldStatsKey(name, store);
+      if (restore) {
+        try {
+          applyRestoredHistory(await fetchCloudHistory(name, store));
+        } catch (e) {
+          console.error('[研修クイズ] 引き継ぎ失敗:', e.message);
+          alert('記録の引き継ぎに失敗しました。登録はできているので、このまま進めます。');
+        }
+      }
+      // 登録直後は、続けて別ページへ移動する前に連携を終わらせたいので、普段（2秒）より長く待つ
+      await linkLineIdForHub(6000);
+      mountEl.innerHTML = '';
+      resolve(true);
+    };
+    registerBtn.onclick = () => register(false);
+    restoreBtn.onclick = () => register(true);
+  });
+}
+
 // Airtableの検索式（filterByFormula）に埋め込む文字列をエスケープする。
 // ダブルクォートをそのまま埋め込むと式が壊れる（または意図しない条件になる）ため。
 function escapeAirtableFormula(str) {
@@ -1354,7 +1410,8 @@ function populateNameSelect(store) {
   const otherInput = document.getElementById('nameOtherInput');
   if (!nameSelect || !otherInput) return;
   const staff = STAFF_BY_STORE[store] || [];
-  nameSelect.innerHTML = staff.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('')
+  // 先頭は空にしておく（一番上の人の名前のまま登録され、別人のLINE IDとして連携されるのを防ぐ）
+  nameSelect.innerHTML = `<option value="">お名前を選んでください</option>` + staff.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('')
     + `<option value="${escapeHtml(OTHER_NAME_OPTION)}">${escapeHtml(OTHER_NAME_OPTION)}</option>`;
   nameSelect.onchange = () => {
     otherInput.style.display = nameSelect.value === OTHER_NAME_OPTION ? 'block' : 'none';

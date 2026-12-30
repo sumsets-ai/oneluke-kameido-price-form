@@ -40,6 +40,8 @@
   <p><strong>このページをブックマーク！</strong><br>新しいクイズが増えたらここに追加されます。何度でも再挑戦できます。</p>
 </div>
 
+<div id="hubRegisterMount"></div>
+
 <div id="weekCalMount"></div>
 
 <ul class="trail" id="trail"></ul>
@@ -134,6 +136,12 @@ const trailEl = document.getElementById('trail');
 // syncManualUnlocks()はAirtableへの読み取り専用の問い合わせ（氏名未登録なら何もしない）。
 // 失敗しても静かに諦め、通常のロック判定だけで表示を続ける（quiz-engine.js側でハンドリング済み）。
 (async function renderTrail() {
+  // 未登録の人は、ここで店舗・氏名を登録してもらう（登録と同時にLINE IDも連携する）。登録済みなら何もしない
+  if (await ensureHubRegistration(document.getElementById('hubRegisterMount'))) {
+    renderStatusBar(document.getElementById('statusBarMount'));
+    renderWeekCalendar(document.getElementById('weekCalMount'));
+  }
+
   await syncManualUnlocks();
 
   // LINE ID連携はこのページ（LIFFのエンドポイント）でしか動かせない（クイズ本体のページでは400エラーになる）。
