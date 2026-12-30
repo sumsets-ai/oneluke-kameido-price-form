@@ -265,6 +265,7 @@
   <div id="gateError">パスワードが違います</div>
 </div>
 
+<div id="rosterNote" style="display:none; font-size:13px; margin:0 0 14px;"></div>
 <div id="loading" style="display:none;">読み込み中…</div>
 <div id="errorBox"></div>
 
@@ -1268,11 +1269,29 @@ document.getElementById('practiceItems').addEventListener('click', async (e) => 
   }
 });
 
+// 名簿（quiz-engine.jsのSTAFF_BY_STORE）にいない人（退職した人など）の記録は、画面に出さない。Airtableの記録は消さない。
+// 気づかないまま見落とさないように、隠した人数を画面に出す。URLの末尾に ?all=1 を付けると全員を表示する。
+const DASHBOARD_SHOW_ALL = new URLSearchParams(location.search).get('all') === '1';
+function isOnRoster(r) {
+  return (STAFF_BY_STORE[r['所属店舗'] || ''] || []).indexOf(String(r['受講者名'] || '').trim()) >= 0;
+}
+function renderRosterNote(records) {
+  const el = document.getElementById('rosterNote');
+  const count = new Set(records.filter(r => r['受講者名'] && !isOnRoster(r)).map(r => r['受講者名'] + '|' + (r['所属店舗'] || ''))).size;
+  el.style.display = count ? 'block' : 'none';
+  if (!count) return;
+  el.innerHTML = DASHBOARD_SHOW_ALL
+    ? '名簿にない方（' + count + '名）も表示しています。 <a href="' + location.pathname + '">名簿の方だけにする</a>'
+    : '名簿にない方（' + count + '名）の記録を隠しています。 <a href="?all=1">表示する</a>';
+}
+
 async function loadDashboard() {
   document.getElementById('loading').style.display = 'block';
   document.getElementById('errorBox').style.display = 'none';
   try {
-    const all = await fetchAllRecords();
+    const fetched = await fetchAllRecords();
+    renderRosterNote(fetched);
+    const all = DASHBOARD_SHOW_ALL ? fetched : fetched.filter(isOnRoster);
     const records = all.filter(r => r['正答数'] != null && r['総問題数'] > 0);
     allRecords = records;
 
